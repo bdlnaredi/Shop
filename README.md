@@ -9,12 +9,17 @@ No database or extra packages: everything is saved in one file, `store.json`, pl
 
 ## Run on Unraid
 
-1. Copy this folder to the server, for example `/mnt/user/appdata/hunar-shop-src`.
-2. In the Unraid terminal:
+1. Get the code onto the server, in the Unraid terminal:
+   ```
+   cd /mnt/user/appdata
+   git clone https://github.com/bdlnaredi/shop hunar-shop-src
+   ```
+2. Start it:
    ```
    cd /mnt/user/appdata/hunar-shop-src
    docker compose up -d --build
    ```
+   To update later: `git pull` in that folder, then run the same command again. Your orders and settings are kept.
 3. Open `http://UNRAID-IP:8096/login`. The first visit asks you to create the **admin account**.
 4. Point a Cloudflare Tunnel public hostname (for example `shop.yourdomain`) at `http://UNRAID-IP:8096`. Once the shop is reached only over https, set `COOKIE_SECURE=1` in `docker-compose.yml` and run step 2 again.
 
