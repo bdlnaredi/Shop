@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haath ka Hunar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday occasion: a warm home-run bazaar stall, festive but tidy
+   IDEA a jewellery tray at a mela stall, under a marigold toran
+   PICTURE large drawn jhumkas, bangles and a necklace on a rani-pink cloth, toran across the top
+   COLOUR white ground, rani pink #b0124f fields, peacock teal #0e6b6b support, marigold #f3a712 accent
+   TYPE Yatra One display + Hind text
+   LAYOUT laptop: title band over full-width tray scene, then shop grid; phone: title, scene, chips, grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170910);--ink:light-dark(#22101a,#fbeef3);--soft:light-dark(#fbeef3,#241019);--line:light-dark(#ecd3de,#3d1f2c);--pink:light-dark(#b0124f,#e04a85);--pinkdeep:light-dark(#8a0c3d,#5c0a2b);--teal:light-dark(#0e6b6b,#5cc4c0);--gold:#f3a712;--mute:light-dark(#6d5662,#c9aebb);--card:light-dark(#ffffff,#1f0d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yatra One",Hind,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--pinkdeep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Yatra One",serif;font-size:24px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.9;min-height:44px;display:inline-flex;align-items:center}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.cartbtn{background:var(--gold);color:#2a1300;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.cartbtn b{background:#2a1300;color:var(--gold);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.hero{background:var(--pink);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{margin:12px 0 0;max-width:60ch;font-size:17px;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.scene{position:relative;height:clamp(220px,30vw,340px);margin-top:24px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.shopbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.shopbar h2{font-size:clamp(30px,4vw,42px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input,.tools select{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:1/1;position:relative}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%}
+.art img,.th img{object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#2a1300;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.out{background:#555;color:#fff}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-family:Hind,sans-serif;font-weight:700;font-size:17px;line-height:1.25}
+.info p{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-weight:700;font-size:19px;white-space:nowrap}
+.price s{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+.add{background:var(--pink);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+.add:hover{background:var(--pinkdeep)}
+.add:disabled{background:#999;cursor:not-allowed}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--pink);border-radius:12px;overflow:hidden}
+.qty button{background:none;border:0;color:var(--pink);width:40px;min-height:42px;font-size:20px;font-weight:700}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:18px}
+.how{background:var(--teal);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.steps div{background:rgba(255,255,255,.1);border-radius:16px;padding:18px}
+.steps svg{width:44px;height:44px;margin-bottom:8px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;opacity:.95}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.about h2,.how h2{font-size:clamp(30px,4vw,42px)}
+.about p{max-width:62ch}
+.policies{display:grid;gap:12px}
+.policies div{background:var(--soft);border-radius:14px;padding:14px 16px}
+.policies b{display:block}
+.rates{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.rates th,.rates td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rates th:first-child,.rates td:first-child{text-align:left;white-space:normal}
+.rates th{font-weight:600;color:var(--mute)}
+footer{background:var(--pinkdeep);color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:22px;margin-bottom:8px}
+footer p{margin:4px 0;opacity:.92}
+.note{font-size:14px;opacity:.85;margin-top:22px}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(20,5,12,.55)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:28px}
+.x{background:none;border:0;color:var(--ink);font-size:28px;width:44px;height:44px}
+.pb{overflow-y:auto;padding:16px 18px;flex:1}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{width:64px;height:64px;border-radius:10px;overflow:hidden;position:relative}
+.line .th svg,.line .th img{position:absolute;inset:0;width:100%;height:100%}
+.line b{display:block;font-size:15px;line-height:1.3}
+.line small{color:var(--mute);font-size:14px}
+.sum{margin:14px 0;display:grid;gap:4px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{font-weight:700;font-size:19px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+form{display:grid;gap:10px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+form input,form textarea,form select{font:16px Hind,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px}
+.pay{display:flex;gap:10px;flex-wrap:wrap}
+.pay label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px;font-weight:500}
+.pay input{min-height:0;width:18px;height:18px}
+.err{color:#d0103a;font-size:14px;min-height:1em;margin:0}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#1f9d55;color:#fff;border:0;border-radius:14px;min-height:52px;font-weight:700;font-size:17px;text-decoration:none}
+.done{background:var(--soft);border-radius:14px;padding:14px;display:none}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:14px/1.45 Hind,sans-serif;margin:8px 0;max-height:200px;overflow:auto}
+.copy{background:var(--teal);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:60;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.sway{animation:none!important}}
+.sway{transform-origin:top center;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero .top,.about .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.facts{justify-content:flex-start}}
+@media(max-width:600px){nav .links{display:none}.steps{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.info{padding:10px 12px 12px}.info p{display:none}.row{flex-wrap:wrap}.add{width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#shop" id="logo">Haath ka Hunar</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+</div></nav>
+
+<header class="hero band" style="padding-bottom:0"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="heroTitle">Handmade jewellery and gifts, made at home with love</h1>
+      <p id="heroText">Artificial jewellery, handmade décor and festive gifts, each piece made or picked by hand. Order on WhatsApp and we deliver to your door.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="scene"><svg id="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-label="Jhumkas, bangles and a necklace laid on cloth under a marigold toran" role="img"></svg></div>
+</div></header>
+
+<main>
+<section class="band" id="shop"><div class="wrap">
+  <div class="shopbar"><h2>Shop the collection</h2><div class="chips" id="chips" role="group" aria-label="Categories"></div></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search earrings, bangles, candles…" aria-label="Search products">
+    <select id="sort" aria-label="Sort products"><option value="pop">Popular first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="grid" id="grid"><div class="empty">Loading products…</div></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <h2>How to order</h2>
+  <div class="steps">
+    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#f3a712"/><path d="M12 15h4l4 14h12l3-10H18" fill="none" stroke="#2a1300" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="33" r="2" fill="#2a1300"/><circle cx="30" cy="33" r="2" fill="#2a1300"/></svg><h3>Pick your items</h3><p>Add what you like to the cart and choose quantities.</p></div>
+    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#f3a712"/><rect x="13" y="12" width="18" height="22" rx="2" fill="none" stroke="#2a1300" stroke-width="2.5"/><path d="M17 18h10M17 23h10M17 28h6" stroke="#2a1300" stroke-width="2.5"/></svg><h3>Fill your address</h3><p>Name, phone and delivery address, and your order notes.</p></div>
+    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#f3a712"/><path d="M12 31l2-6a10 10 0 1 1 4 4z" fill="none" stroke="#2a1300" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Send on WhatsApp</h3><p>Your order is saved, then tap once to send it to us on WhatsApp.</p></div>
+    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#f3a712"/><path d="M10 17h16v12H10zM26 21h5l3 4v4h-8z" fill="none" stroke="#2a1300" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="31" r="2.5" fill="#2a1300"/><circle cx="30" cy="31" r="2.5" fill="#2a1300"/></svg><h3>We confirm & ship</h3><p>We reply with the total and delivery date, then pack it carefully.</p></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>Made by hand, one piece at a time</h2>
+    <p id="aboutText">Every piece here is made, finished or chosen by hand in our home workshop: jhumkas, bangle sets and necklaces for weddings and festivals, plus candles, potli bags and décor for gifting. Because we make in small batches, colours can vary slightly, and that's what makes each one yours.</p>
+    <p>Want a custom colour, a matching set or a bulk order for a function? Message us and we'll make it for you.</p>
+  </div>
+  <div class="policies">
+    <div><b>Shipping charges</b><span id="pDel"></span><table class="rates" id="rates"></table></div>
+    <div><b>Payment</b><span id="pPay"></span></div>
+    <div><b>Returns</b>If something arrives damaged, send a photo within 2 days and we'll replace it.</div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h3 id="fName">Haath ka Hunar</h3><p>Handmade jewellery, décor and gifts.</p></div>
+  <div><h3>Contact</h3><p>WhatsApp: <span id="fPhone"></span></p><p id="fCity"></p></div>
+  <div><h3>Shop</h3><p><a href="#shop">All products</a></p><p><a href="#how">How to order</a></p><p><a href="#about">About us</a></p><p><a href="/login">Staff login</a></p></div>
+</div><div class="wrap"><p class="note">© <span id="yr"></span> <span id="fName2"></span>.</p></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="ph"><h2 id="cartTitle">Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="pb">
+      <div id="lines"></div>
+      <div class="sum" id="sum"></div>
+      <form id="order" novalidate>
+        <label>Your name<input id="oName" autocomplete="name" required></label>
+        <label>Phone number<input id="oPhone" type="tel" inputmode="numeric" autocomplete="tel" required></label>
+        <label>Full address<textarea id="oAddr" rows="3" autocomplete="street-address" required></textarea></label>
+        <label>State<select id="oState" required><option value="">Select your state</option></select></label>
+        <label>PIN code<input id="oPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" required></label>
+        <div class="pay" id="payBox" role="radiogroup" aria-label="Payment"></div>
+        <label>Note (optional)<input id="oNote" placeholder="Colour choice, gift wrap…"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="wa" type="submit" id="sendBtn">Place order</button>
+      </form>
+      <div class="done" id="done">
+        <b>Order #<span id="doneNo"></span> is saved.</b> Now tap Send on WhatsApp so we get it, or copy the message and send it to <span id="dPhone"></span>. We'll reply to confirm.
+        <pre id="msg"></pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener" style="flex:1;padding:0 14px">Send on WhatsApp</a><button class="copy" id="copy" type="button">Copy message</button></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rs=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const kg=g=>(g/1000).toLocaleString("en-IN",{maximumFractionDigits:2})+" kg";
+
+/* ---- drawings used when a product has no photo (viewBox 0 0 200 200) ---- */
+const gold="#e0a526",goldD="#a8761a",goldL="#ffe08a";
+function jh(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-58" r="7" fill="none" stroke="${goldD}" stroke-width="3"/><circle cx="0" cy="-34" r="16" fill="${gold}"/><circle cx="0" cy="-34" r="7" fill="${c}"/><circle cx="-4" cy="-38" r="3" fill="${goldL}"/><path d="M-30 20 Q-30 -18 0 -18 Q30 -18 30 20Z" fill="${gold}"/><path d="M0 -18 Q30 -18 30 20 H10 Q14 -6 0 -18Z" fill="${goldD}" opacity=".5"/><path d="M-24 6 Q0 -10 24 6" fill="none" stroke="${c}" stroke-width="4"/><path d="M-30 20 H30" stroke="${goldD}" stroke-width="3"/>${[-24,-12,0,12,24].map(v=>`<line x1="${v}" y1="21" x2="${v}" y2="34" stroke="${goldD}" stroke-width="1.5"/><circle cx="${v}" cy="38" r="5" fill="#f7f2e8" stroke="${goldD}"/>`).join("")}</g>`}
+const ART={
+ jhumka:c=>jh(70,105,1,c)+jh(132,112,1,c),
+ necklace:c=>`<path d="M30 40 Q100 170 170 40" fill="none" stroke="${goldD}" stroke-width="5"/>${Array.from({length:11},(_,i)=>{const t=(i+1)/12,x=30+140*t,y=40+2*(1-t)*t*130;return `<circle cx="${x}" cy="${y}" r="${i%2?6:8}" fill="${i%2?c:gold}" stroke="${goldD}"/>`}).join("")}<path d="M88 112 h24 l-12 40z" fill="${gold}"/><circle cx="100" cy="122" r="9" fill="${c}"/><circle cx="97" cy="119" r="3" fill="#fff" opacity=".7"/><circle cx="100" cy="158" r="6" fill="#f7f2e8" stroke="${goldD}"/>`,
+ bangles:c=>[0,1,2,3,4].map(i=>`<ellipse cx="100" cy="${150-i*16}" rx="62" ry="20" fill="none" stroke="${i%2?gold:c}" stroke-width="${i%2?6:11}"/><ellipse cx="100" cy="${150-i*16}" rx="62" ry="20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>`).join(""),
+ diya:c=>`<ellipse cx="100" cy="160" rx="70" ry="8" fill="#000" opacity=".12"/><path d="M30 110 Q100 190 170 110 Q100 128 30 110Z" fill="${c}"/><path d="M30 110 Q100 128 170 110 L178 104 Q150 96 100 98 Q50 96 30 110Z" fill="#7a2e00"/><path d="M52 128 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0" fill="none" stroke="${goldL}" stroke-width="3"/><path d="M168 104 Q160 66 172 40 Q186 72 168 104Z" fill="#f3a712"/><path d="M170 98 Q166 76 172 60 Q180 80 170 98Z" fill="#fff3c4"/>`,
+ candle:c=>`<ellipse cx="100" cy="172" rx="56" ry="8" fill="#000" opacity=".12"/><rect x="52" y="70" width="96" height="100" rx="14" fill="#f2d7a6" opacity=".55" stroke="#c9a56b"/><rect x="58" y="96" width="84" height="70" rx="10" fill="${c}"/><rect x="66" y="112" width="68" height="34" rx="4" fill="#fff" opacity=".85"/><line x1="100" y1="96" x2="100" y2="82" stroke="#333" stroke-width="2"/><path d="M100 82 Q90 64 100 44 Q112 64 100 82Z" fill="#f38a12"/><path d="M100 78 Q96 68 100 58 Q105 68 100 78Z" fill="#fff3c4"/>`,
+ toran:c=>`<path d="M10 44 Q100 70 190 44" fill="none" stroke="#7a2e00" stroke-width="4"/>${[0,1,2,3,4,5,6].map(i=>{const x=22+i*26,y=50+Math.sin(i/6*Math.PI)*14;return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y+40+(i%2)*22}" stroke="${goldD}" stroke-width="2"/><circle cx="${x}" cy="${y+48+(i%2)*22}" r="11" fill="${i%2?"#e05a00":c}"/><circle cx="${x}" cy="${y+48+(i%2)*22}" r="4" fill="#7a2e00"/><path d="M${x} ${y+60+(i%2)*22} l-6 16 h12z" fill="#2f7d32"/>`}).join("")}`,
+ potli:c=>`<ellipse cx="100" cy="176" rx="56" ry="8" fill="#000" opacity=".12"/><path d="M70 62 Q46 120 52 160 Q100 184 148 160 Q154 120 130 62Z" fill="${c}"/><path d="M130 62 Q154 120 148 160 Q128 172 112 174 Q130 120 116 62Z" fill="#000" opacity=".15"/><path d="M64 120 Q100 136 136 120" fill="none" stroke="${gold}" stroke-width="4"/>${[78,92,106,120].map(x=>`<circle cx="${x}" cy="${132+Math.abs(x-99)/-4}" r="3" fill="${goldL}"/>`).join("")}<path d="M66 64 Q100 40 134 64 Q100 74 66 64Z" fill="${c}"/><path d="M68 66 Q100 76 132 66" stroke="${gold}" stroke-width="4" fill="none"/><path d="M100 68 q-8 30 -16 40 M100 68 q8 30 16 40" stroke="${gold}" stroke-width="2.5" fill="none"/><circle cx="84" cy="110" r="5" fill="${gold}"/><circle cx="116" cy="110" r="5" fill="${gold}"/>`,
+ rakhi:c=>`<path d="M10 104 Q60 96 100 104 Q140 112 190 104" fill="none" stroke="${c}" stroke-width="5"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,x=100+Math.cos(a)*30,y=104+Math.sin(a)*30;return `<ellipse cx="${x}" cy="${y}" rx="14" ry="8" transform="rotate(${i*30} ${x} ${y})" fill="${i%2?"#f3a712":c}"/>`}).join("")}<circle cx="100" cy="104" r="20" fill="${gold}"/><circle cx="100" cy="104" r="10" fill="#0e6b6b"/><circle cx="96" cy="100" r="3" fill="#fff" opacity=".7"/>`
+};
+const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:"#b0124f";
+const drawP=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="color-mix(in srgb, ${col(p.c)} 14%, var(--card))"/><circle cx="100" cy="100" r="78" fill="color-mix(in srgb, ${col(p.c)} 10%, var(--card))"/>${(ART[p.art]||ART.potli)(col(p.c))}</svg>`;
+
+/* ---- hero scene ---- */
+{let s=`<defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a0c3d"/><stop offset="1" stop-color="#5c0a2b"/></linearGradient></defs><path d="M0 150 Q600 120 1200 150 V340 H0Z" fill="url(#cl)"/>`;
+ for(let i=0;i<24;i++)s+=`<path d="M${i*52} 150 l26 -10 l26 10" fill="none" stroke="#f3a712" stroke-opacity=".35" stroke-width="2"/>`;
+ s+=`<path d="M0 6 Q600 50 1200 6" fill="none" stroke="#5c0a2b" stroke-width="4"/>`;
+ for(let i=0;i<30;i++){const x=20+i*40,y=6+44*(1-((x-600)/600)**2)*.9,l=30+(i%3)*14;s+=`<g class="sway" style="animation-delay:${-(i%5)*.6}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+l}" stroke="#5c0a2b" stroke-width="2"/><circle cx="${x}" cy="${y+l+8}" r="9" fill="${i%2?"#f3a712":"#e05a00"}"/><circle cx="${x}" cy="${y+l+8}" r="3.5" fill="#7a2e00"/></g>`}
+ const a=(k,c,x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})">${ART[k](c)}</g>`;
+ s+=`<ellipse cx="270" cy="318" rx="120" ry="12" fill="#000" opacity=".2"/>`+a("bangles","#f3a712",150,90,1.25);
+ s+=`<ellipse cx="600" cy="312" rx="170" ry="14" fill="#000" opacity=".2"/>`+a("necklace","#c8102e",440,60,1.6);
+ s+=`<ellipse cx="930" cy="318" rx="110" ry="12" fill="#000" opacity=".2"/>`+a("jhumka","#0e6b6b",820,90,1.2);
+ s+=a("diya","#e05a00",1040,180,.7)+a("potli","#f3a712",40,170,.75);
+ $("scene").innerHTML=s}
+
+/* ---- state ---- */
+let S=null,CATS=[],P=[],cart={},cat="All",q="",sort="pop",placed=false;
+try{cart=JSON.parse(localStorage.getItem("hkh-cart")||"{}")}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("hkh-cart",JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p.id==id);
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1600)};
+const shipFor=(grams,zone)=>{const r=S.shipping[zone],n=Math.max(1,Math.ceil(grams/S.shipping.slabGrams));return r.first+(n-1)*r.extra};
+const zoneOf=st=>!st?"":st===S.shipping.homeState?"home":"other";
+
+function renderChips(){$("chips").innerHTML=["All",...CATS].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function renderGrid(){
+ let list=P.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.d+" "+p.cat).toLowerCase().includes(q));
+ list.sort(sort==="lo"?(a,b)=>a.price-b.price:sort==="hi"?(a,b)=>b.price-a.price:(a,b)=>(a.out-b.out)||b.pop-a.pop);
+ $("grid").innerHTML=list.length?list.map(p=>{const n=cart[p.id]||0;
+  const ctl=p.out?`<button class="add" disabled>Sold out</button>`:n?`<span class="qty"><button data-m="${p.id}" aria-label="One less">−</button><span>${n}</span><button data-p="${p.id}" aria-label="One more">+</button></span>`:`<button class="add" data-p="${p.id}">Add to cart</button>`;
+  return `<article class="card"><div class="art">${drawP(p)}${p.out?'<span class="tag out">Sold out</span>':p.mrp?`<span class="tag">${Math.round((1-p.price/p.mrp)*100)}% off</span>`:""}</div><div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="row"><span class="price">${rs(p.price)}${p.mrp?`<s>${rs(p.mrp)}</s>`:""}</span>${ctl}</div></div></article>`}).join(""):`<div class="empty">${P.length?`Nothing matches “${esc(q)}”. Try another word or category.`:"New products are coming soon."}</div>`;
+}
+function totals(){let items=0,sub=0,g=0;for(const[id,n] of Object.entries(cart)){const p=byId(id);if(p){items+=n;sub+=p.price*n;g+=(p.w||0)*n}}
+ const sh=S.shipping,grams=items?g+sh.packingGrams:0,free=sh.freeAbove>0&&sub>=sh.freeAbove,zone=zoneOf($("oState").value);
+ const est={home:free?0:shipFor(grams,"home"),other:free?0:shipFor(grams,"other")};
+ const del=!items||!zone?0:est[zone];return{items,sub,grams,zone,est,del,free,tot:sub+del}}
+function renderCart(){
+ const t=totals(),sh=S.shipping;$("count").textContent=t.items;
+ const ids=Object.keys(cart).filter(byId);
+ $("lines").innerHTML=ids.length?ids.map(id=>{const p=byId(id),n=cart[id];return `<div class="line"><div class="th">${drawP(p)}</div><div><b>${esc(p.name)}</b><small>${rs(p.price)} each</small></div><span class="qty"><button data-m="${p.id}" aria-label="One less">−</button><span>${n}</span><button data-p="${p.id}" aria-label="One more">+</button></span></div>`}).join(""):placed?"":`<div class="empty">Your cart is empty. Add something you love.</div>`;
+ const lab=z=>esc(sh[z].label.toLowerCase());
+ $("sum").innerHTML=ids.length?`<div><span>Items (${t.items})</span><span>${rs(t.sub)}</span></div><div style="color:var(--mute);font-size:14px"><span>Parcel weight, with packing</span><span>about ${kg(t.grams)}</span></div>${t.free?`<div><span>Shipping</span><span>Free</span></div>`:t.zone?`<div><span>Shipping (${lab(t.zone)})</span><span>${rs(t.del)}</span></div>`:`<div><span>Shipping, ${lab("home")}</span><span>${rs(t.est.home)}</span></div><div><span>Shipping, ${lab("other")}</span><span>${rs(t.est.other)}</span></div>`}${!t.free&&sh.freeAbove>0?`<div style="color:var(--mute);font-size:14px">Add ${rs(sh.freeAbove-t.sub)} more for free shipping</div>`:""}<div class="tot"><span>Total</span><span>${t.zone||t.free?rs(t.tot):rs(t.sub)+" + shipping"}</span></div>${t.zone||t.free?"":`<div style="color:var(--mute);font-size:14px">Choose your state below to see the exact total.</div>`}`:"";
+ $("order").style.display=ids.length?"grid":"none";
+}
+const all=()=>{renderChips();renderGrid();renderCart();save()};
+function change(id,d){const p=byId(id);if(!p||p.out)return;cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast(p.name+" added");all()}
+
+function applySettings(states){
+ const sh=S.shipping,nice=S.whatsapp.replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2");
+ ["logo","fName","fName2"].forEach(i=>$(i).textContent=S.name);document.title=S.name;
+ if(S.heroTitle)$("heroTitle").textContent=S.heroTitle;if(S.heroText)$("heroText").textContent=S.heroText;if(S.about)$("aboutText").textContent=S.about;
+ $("fPhone").textContent=nice;$("dPhone").textContent=nice;$("fCity").textContent=S.city;$("yr").textContent=new Date().getFullYear();
+ const pays=[S.payUpi&&"UPI",S.payCod&&"Cash on delivery"].filter(Boolean);
+ $("facts").innerHTML=[...pays.map(x=>x==="UPI"?"Pay by UPI":x),"Ships across India"].map(x=>`<span>${esc(x)}</span>`).join("");
+ $("payBox").innerHTML=pays.map((m,i)=>`<label><input type="radio" name="pay" value="${esc(m)}"${i?"":" checked"}> ${esc(m)}</label>`).join("");
+ $("pPay").textContent=S.payCod&&S.payUpi?" UPI after we confirm your order, or cash on delivery.":S.payCod?" Cash on delivery.":" UPI only for now. We send our UPI ID with your order confirmation.";
+ const sg=sh.slabGrams>=1000?kg(sh.slabGrams):sh.slabGrams+" g";
+ $("pDel").textContent=`Based on parcel weight and where it's going, worked out in the cart.${sh.freeAbove>0?` Free on orders above ${rs(sh.freeAbove)}.`:""} Usually 4 to 7 days.`;
+ $("rates").innerHTML=`<tr><th></th><th>First ${sg}</th><th>Each extra ${sg}</th></tr>`+["home","other"].map(z=>`<tr><td>${esc(sh[z].label)}</td><td>${rs(sh[z].first)}</td><td>${rs(sh[z].extra)}</td></tr>`).join("");
+ $("oState").insertAdjacentHTML("beforeend",[sh.homeState,...states.filter(x=>x!==sh.homeState)].map(x=>`<option>${esc(x)}</option>`).join(""));
+}
+
+/* ---- events ---- */
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!S)return;
+ if(b.dataset.c){cat=b.dataset.c;renderChips();renderGrid()}
+ else if(b.dataset.p)change(b.dataset.p,1);
+ else if(b.dataset.m)change(b.dataset.m,-1)});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();if(S)renderGrid()});
+$("sort").addEventListener("change",e=>{sort=e.target.value;if(S)renderGrid()});
+$("oState").addEventListener("change",()=>S&&renderCart());
+const dr=$("drawer");
+const openC=()=>{if(!S)return;if(placed&&Object.keys(cart).length){placed=false;$("done").classList.remove("show")}renderCart();dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("closeCart").focus()};
+const closeC=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true");$("openCart").focus()};
+$("openCart").onclick=openC;$("closeCart").onclick=closeC;$("shade").onclick=closeC;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))closeC()});
+$("order").addEventListener("submit",async e=>{e.preventDefault();
+ const v=k=>$(k).value.trim(),err=$("err"),btn=$("sendBtn");
+ if(!v("oName"))return err.textContent="Please enter your name.";
+ if(!/^\d{10}$/.test(v("oPhone").replace(/\D/g,"").slice(-10)))return err.textContent="Please enter a 10-digit phone number.";
+ if(v("oAddr").length<10)return err.textContent="Please enter your full address.";
+ if(!v("oState"))return err.textContent="Please choose your state.";
+ if(!/^\d{6}$/.test(v("oPin")))return err.textContent="PIN code should be 6 digits.";
+ err.textContent="";btn.disabled=true;btn.textContent="Placing order…";
+ try{
+  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"shop"},body:JSON.stringify({
+   items:Object.entries(cart).filter(([id])=>byId(id)).map(([id,qty])=>({id:+id,qty})),
+   customer:{name:v("oName"),phone:v("oPhone"),address:v("oAddr"),state:v("oState"),pin:v("oPin"),note:v("oNote")},
+   pay:document.querySelector("input[name=pay]:checked")?.value})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"Could not place the order. Please try again.");
+  $("msg").textContent=d.message;$("doneNo").textContent=d.no;
+  $("waLink").href=`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(d.message)}`;
+  cart={};placed=true;all();$("done").classList.add("show");$("done").scrollIntoView({block:"nearest"});
+ }catch(x){err.textContent=x.message}
+ finally{btn.disabled=false;btn.textContent="Place order"}
+});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").textContent);toast("Message copied")}catch(e){toast("Select the text and copy it")}};
+
+/* ---- load the shop ---- */
+fetch("/api/public").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ S=d.settings;CATS=d.categories;P=d.products;
+ for(const id of Object.keys(cart))if(!byId(id)||byId(id).out)delete cart[id];
+ applySettings(d.states);all();
+}).catch(()=>{$("grid").innerHTML='<div class="empty">The shop could not load. Please check your connection and refresh the page.</div>'});
+}
+</script>
+</body>
+</html>

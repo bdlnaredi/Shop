@@ -1,0 +1,41 @@
+{
+ "settings": {
+  "name": "Haath ka Hunar",
+  "heroTitle": "Handmade jewellery and gifts, made at home with love",
+  "heroText": "Artificial jewellery, handmade décor and festive gifts, each piece made or picked by hand. Order on WhatsApp and we deliver to your door.",
+  "about": "Every piece here is made, finished or chosen by hand in our home workshop: jhumkas, bangle sets and necklaces for weddings and festivals, plus candles, potli bags and décor for gifting. Because we make in small batches, colours can vary slightly, and that's what makes each one yours.",
+  "whatsapp": "910000000000",
+  "city": "Ajeetgarh, Rajasthan",
+  "upiId": "",
+  "payUpi": true,
+  "payCod": false,
+  "shipping": {
+   "slabGrams": 500,
+   "packingGrams": 100,
+   "homeState": "Rajasthan",
+   "home": { "label": "Within Rajasthan", "first": 50, "extra": 25 },
+   "other": { "label": "Other states", "first": 90, "extra": 45 },
+   "freeAbove": 0
+  }
+ },
+ "categories": ["Earrings", "Necklaces", "Bangles", "Handmade décor", "Gifts"],
+ "products": [
+  {"id":1,"name":"Kundan jhumka, ruby drop","cat":"Earrings","price":349,"mrp":499,"w":60,"art":"jhumka","c":"#c8102e","d":"Gold-tone jhumkas with kundan stones and pearl drops.","pop":9,"img":"","out":false},
+  {"id":2,"name":"Oxidised silver jhumka","cat":"Earrings","price":249,"mrp":0,"w":40,"art":"jhumka","c":"#8d97a3","d":"Lightweight, everyday wear with ghungroo beads.","pop":8,"img":"","out":false},
+  {"id":3,"name":"Meenakari chandbali","cat":"Earrings","price":399,"mrp":0,"w":50,"art":"jhumka","c":"#0e6b6b","d":"Hand-painted green meena work with pearls.","pop":6,"img":"","out":false},
+  {"id":4,"name":"Temple necklace set","cat":"Necklaces","price":899,"mrp":1199,"w":250,"art":"necklace","c":"#c8102e","d":"Choker with matching earrings, gold finish.","pop":10,"img":"","out":false},
+  {"id":5,"name":"Pearl layered mala","cat":"Necklaces","price":649,"mrp":0,"w":150,"art":"necklace","c":"#f4efe6","d":"Three strands of faux pearls with a kundan pendant.","pop":5,"img":"","out":false},
+  {"id":6,"name":"Silk thread bangles, set of 12","cat":"Bangles","price":299,"mrp":0,"w":200,"art":"bangles","c":"#b0124f","d":"Handwrapped silk thread with stone work. Sizes 2.4 to 2.8.","pop":7,"img":"","out":false},
+  {"id":7,"name":"Lac bangle set, bridal","cat":"Bangles","price":549,"mrp":0,"w":300,"art":"bangles","c":"#e05a00","d":"Rajasthani lac bangles with mirror and stone inlay.","pop":6,"img":"","out":false},
+  {"id":8,"name":"Glass bangles, peacock mix","cat":"Bangles","price":199,"mrp":0,"w":350,"art":"bangles","c":"#0e6b6b","d":"Two dozen glass bangles in festive colours.","pop":4,"img":"","out":false},
+  {"id":9,"name":"Hand-painted clay diya, pair","cat":"Handmade décor","price":149,"mrp":0,"w":300,"art":"diya","c":"#e05a00","d":"Painted terracotta diyas for puja and Diwali.","pop":8,"img":"","out":false},
+  {"id":10,"name":"Scented jar candle","cat":"Handmade décor","price":279,"mrp":0,"w":400,"art":"candle","c":"#f3a712","d":"Soy wax, mogra fragrance, about 25 hours burn.","pop":5,"img":"","out":false},
+  {"id":11,"name":"Beaded door toran","cat":"Handmade décor","price":449,"mrp":0,"w":350,"art":"toran","c":"#f3a712","d":"Handmade with beads and fabric marigolds, 36 inches.","pop":3,"img":"","out":true},
+  {"id":12,"name":"Embroidered potli bag","cat":"Gifts","price":329,"mrp":0,"w":120,"art":"potli","c":"#b0124f","d":"Silk potli with zari work. Ideal for return gifts.","pop":7,"img":"","out":false},
+  {"id":13,"name":"Rakhi + roli chawal set","cat":"Gifts","price":129,"mrp":0,"w":60,"art":"rakhi","c":"#c8102e","d":"Handmade rakhi with a small roli-chawal box.","pop":4,"img":"","out":false}
+ ],
+ "users": [],
+ "sessions": {},
+ "orders": [],
+ "nextOrder": 1001
+}

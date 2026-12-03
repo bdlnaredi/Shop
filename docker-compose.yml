@@ -1,0 +1,13 @@
+services:
+  hunar-shop:
+    build: .
+    container_name: hunar-shop
+    restart: unless-stopped
+    ports:
+      - "8096:8080"
+    environment:
+      - TZ=Asia/Kolkata
+      # set to 1 if you open the admin over https only (Cloudflare Tunnel does this for you)
+      - COOKIE_SECURE=0
+    volumes:
+      - /mnt/user/appdata/hunar-shop:/data
