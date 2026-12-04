@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Shop</Name>
+  <Repository>ghcr.io/bdlnaredi/shop:latest</Repository>
+  <Registry>https://github.com/bdlnaredi/shop/pkgs/container/shop</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/bdlnaredi/shop/issues</Support>
+  <Project>https://github.com/bdlnaredi/shop</Project>
+  <ReadMe>https://github.com/bdlnaredi/shop#readme</ReadMe>
+  <Overview>Shop: a self-hosted online shop for handmade products and artificial jewellery. Customers add items to a cart and send the order on WhatsApp; each order is also saved for you. Shipping is charged by parcel weight, with separate rates for your home state and other states. Admin and staff logins at /login: the admin manages products, photos, prices, shipping charges, payment methods and logins; staff update orders and mark items sold out. Open /login after the first start to create the admin account.</Overview>
+  <Category>Tools: Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/bdlnaredi/shop/main/public/icon-512.png</Icon>
+  <Config Name="Web UI port" Target="8080" Default="8096" Mode="tcp" Description="Port for the shop and its admin panel" Type="Port" Display="always" Required="true" Mask="false">8096</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/shop" Mode="rw" Description="Where the shop keeps its orders, products, photos, settings and logins" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/shop</Config>
+  <Config Name="Secure cookies" Target="COOKIE_SECURE" Default="0" Mode="" Description="Set to 1 once the shop is reached only over https (for example through a Cloudflare Tunnel)" Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Time zone" Target="TZ" Default="Asia/Kolkata" Mode="" Description="Time zone" Type="Variable" Display="advanced" Required="false" Mask="false">Asia/Kolkata</Config>
+</Container>

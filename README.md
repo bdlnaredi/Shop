@@ -9,7 +9,13 @@ No database or extra packages: everything is saved in one file, `store.json`, pl
 
 ## Install from the Unraid Apps tab
 
-The image is published at `ghcr.io/bdlnaredi/shop:latest` every time `main` changes. The Unraid template is `unraid/shop.xml` in the [MediaHub repo](https://github.com/bdlnaredi/mediahub). If that repo is already in your Community Apps template sources, search for **Shop**. If not, copy `shop.xml` to `/boot/config/plugins/dockerMan/templates-user/`, then in the Docker tab choose **Add Container** and pick **Shop**.
+The image is published at `ghcr.io/bdlnaredi/shop:latest` every time `main` changes. The Unraid template is [`unraid/shop.xml`](unraid/shop.xml) in this repo. In the Unraid terminal run:
+
+```
+wget -O /boot/config/plugins/dockerMan/templates-user/my-Shop.xml https://raw.githubusercontent.com/bdlnaredi/shop/main/unraid/shop.xml
+```
+
+then in the Docker tab choose **Add Container** and pick **Shop** from the template list.
 
 ## Run on Unraid with Docker Compose
 
