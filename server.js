@@ -281,6 +281,7 @@ http.createServer(async (req, res) => {
     if (m !== 'GET' && m !== 'HEAD') throw bad('Not found', 404);
     if (p === '/healthz') { res.writeHead(200); return res.end('ok'); }
     if (p === '/' || p === '/index.html') return await file(res, path.join(PUB, 'index.html'), 'text/html; charset=utf-8');
+    if (p === '/icon-512.png' || p === '/favicon.ico') return await file(res, path.join(PUB, 'icon-512.png'), 'image/png', 'public, max-age=86400');
     if (['/admin', '/login', '/staff'].includes(p)) return await file(res, path.join(PUB, 'admin.html'), 'text/html; charset=utf-8');
     const up = p.match(/^\/uploads\/([a-f0-9]{24})\.(jpg|png|webp)$/);
     if (up) return await file(res, path.join(UP, up[1] + '.' + up[2]), { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[up[2]], 'public, max-age=31536000, immutable');

@@ -7,7 +7,11 @@ Online shop for handmade products and artificial jewellery. Customers order on t
 
 No database or extra packages: everything is saved in one file, `store.json`, plus product photos, in the data folder.
 
-## Run on Unraid
+## Install from the Unraid Apps tab
+
+The image is published at `ghcr.io/bdlnaredi/shop:latest` every time `main` changes. The Unraid template is `unraid/shop.xml` in the [MediaHub repo](https://github.com/bdlnaredi/mediahub). If that repo is already in your Community Apps template sources, search for **Shop**. If not, copy `shop.xml` to `/boot/config/plugins/dockerMan/templates-user/`, then in the Docker tab choose **Add Container** and pick **Shop**.
+
+## Run on Unraid with Docker Compose
 
 1. Get the code onto the server, in the Unraid terminal:
    ```
